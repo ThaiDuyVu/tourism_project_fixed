@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+  <h1 class="text-center mb-4 text-gradient">📜 Apriori Rules</h1>
+
+  <div class="card shadow-xl vip-card">
+    <div class="card-body p-4">
+      <table class="table table-hover align-middle table-dark table-striped rounded">
+        <thead class="bg-gradient-luxury text-white">
+          <tr class="text-uppercase fw-bold">
+            <th>Antecedents</th>
+            <th>Consequents</th>
+            <th>Support</th>
+            <th>Confidence</th>
+            <th>Lift</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rule in rules %}
+          <tr>
+            <td>{{ rule['antecedents'] }}</td>
+            <td>{{ rule['consequents'] }}</td>
+            <td><span class="badge badge-glass-info">{{ "%.3f"|format(rule['support']) }}</span></td>
+            <td><span class="badge badge-glass-warning">{{ "%.3f"|format(rule['confidence']) }}</span></td>
+            <td>
+              {% if rule['lift'] > 1.2 %}
+                <span class="badge badge-glass-success">{{ "%.2f"|format(rule['lift']) }}</span>
+              {% else %}
+                <span class="badge badge-glass-secondary">{{ "%.2f"|format(rule['lift']) }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+body {
+  background: #0f0f1a;
+  color: #e0e0e0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+.text-gradient {
+  background: linear-gradient(90deg, #ff6f61, #ffcc00, #00c6ff, #6c63ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.vip-card {
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+  background: #1c1c2e;
+  color: #fff;
+}
+.bg-gradient-luxury {
+  background: linear-gradient(135deg, #6c63ff, #00c6ff, #ff6f61);
+}
+.table-hover tbody tr:hover {
+  background-color: rgba(108, 99, 255, 0.25);
+  transition: background-color 0.3s ease-in-out;
+}
+.table th, .table td {
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+.badge {
+  border-radius: 14px;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.badge-glass-info {
+  background: rgba(0,198,255,0.25);
+  color: #00c6ff;
+  backdrop-filter: blur(6px);
+}
+.badge-glass-warning {
+  background: rgba(255,193,7,0.25);
+  color: #ffc107;
+  backdrop-filter: blur(6px);
+}
+.badge-glass-success {
+  background: rgba(40,167,69,0.25);
+  color: #28a745;
+  backdrop-filter: blur(6px);
+}
+.badge-glass-secondary {
+  background: rgba(108,117,125,0.25);
+  color: #adb5bd;
+  backdrop-filter: blur(6px);
+}
+</style>
+{% endblock %}

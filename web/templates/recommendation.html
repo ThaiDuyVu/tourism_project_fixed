@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">🏨 HUIT Hotel Management</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">📊 Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/map">🗺️ Bản đồ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/trends">📈 Xu hướng (Apriori)</a></li>
+                    <li class="nav-item"><a class="nav-link active text-info fw-bold" href="/recommendation">🤖 Trợ lý AI</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">🤖 Trợ Lý AI - May Đo Gợi Ý Combo Dịch Vụ</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">Mô hình học máy nâng cao <strong>XGBoost Multi-Output</strong> thực hiện tính toán song song, phân tích sâu các mối liên hệ phi tuyến tính để cá nhân hóa đề xuất Combo dịch vụ tối ưu nhất.</p>
+                        
+                        <form method="POST" action="/recommendation" class="mt-4">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Số ngày đặt phòng trước (Lead Time):</label>
+                                <input type="number" name="lead_time" class="form-control" 
+                                       value="{{ form_data.lead_time if form_data.lead_time is defined else 30 }}" min="0" required>
+                                <div class="form-text small">Khoảng thời gian từ lúc khách chốt đặt phòng đến ngày nhận phòng thực tế.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Tháng dự kiến đến khách sạn:</label>
+                                <select name="month" class="form-select" required>
+                                    {% for m in months %}
+                                        <option value="{{ m }}" {% if form_data.month == m %}selected{% endif %}>Tháng {{ m }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Phân khúc / Kênh đặt phòng:</label>
+                                <select name="segment" class="form-select" required>
+                                    {% for s in segments %}
+                                        <option value="{{ s }}" {% if form_data.segment == s %}selected{% endif %}>{{ s }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Đoàn đi có trẻ nhỏ đi cùng không?</label>
+                                <select name="has_children" class="form-select" required>
+                                    <option value="0" {% if form_data.has_children == 0 %}selected{% endif %}>Đoàn toàn người lớn (Không có trẻ nhỏ)</option>
+                                    <option value="1" {% if form_data.has_children == 1 %}selected{% endif %}>Có trẻ nhỏ / trẻ sơ sinh đi cùng</option>
+                                </select>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-success btn-lg shadow-sm">⚡ AI Khởi Tạo Combo Tối Ưu</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-dark text-white">
+                        <h4 class="mb-0">🎁 Kết Quả Khai Phá Combo Cá Nhân Hóa</h4>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                        {% if ai_combo_result %}
+                            <div class="w-100 px-2">
+                                <div class="mb-3" style="font-size: 4rem;">🔮</div>
+                                <h3 class="text-success fw-bold mb-4">Gợi Ý Dành Riêng Cho Khách Hàng</h3>
+                                
+                                <div class="row g-3 mb-4 text-start">
+                                    <div class="col-12">
+                                        <div class="p-3 border rounded bg-light border-success-subtle shadow-sm">
+                                            <h6 class="text-muted text-uppercase small fw-bold mb-2">🍽️ Gói dịch vụ ăn uống khuyến nghị:</h6>
+                                            <h5 class="fw-bold text-dark mb-0">{{ ai_combo_result.meal }}</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="p-3 border rounded bg-light border-success-subtle shadow-sm">
+                                            <h6 class="text-muted text-uppercase small fw-bold mb-2">🛏️ Hạng phòng khuyến nghị phù hợp:</h6>
+                                            <h5 class="fw-bold text-dark mb-0">{{ ai_combo_result.room_type }}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="alert alert-info py-2 small mb-0 shadow-sm text-start">
+                                    ℹ️ <strong>Mô hình suy luận:</strong> Combo được thiết lập tự động dựa trên thói quen đồng dạng của hàng vạn hành vi khách hàng trong quá khứ.
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="text-muted p-4">
+                                <div class="mb-3" style="font-size: 3.5rem;">🤖</div>
+                                <h5 class="fw-bold text-secondary">Hệ thống đang chờ lệnh...</h5>
+                                <p class="small">Vui lòng điền thông tin hồ sơ khách hàng ở biểu mẫu bên trái, sau đó nhấn nút khởi tạo để kích hoạt mô hình trí tuệ nhân tạo.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-muted mt-5 py-3 border-top bg-white">
+        <p class="mb-0">Đồ án Khai Phá Dữ Liệu Khách Sạn - HUIT 2026</p>
+    </footer>
+</body>
+</html>

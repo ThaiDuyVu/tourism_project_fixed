@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4 text-gradient">🗺️ Tourism Choropleth Map</h1>
+
+<form method="POST" class="row mb-4 g-3">
+  <div class="col-md-4">
+    <select name="year" class="form-select rounded-pill shadow-sm bg-dark text-white border-0">
+      <option value="">-- Chọn năm --</option>
+      {% for y in years %}
+        <option value="{{ y }}" {% if selected_year == y|string %}selected{% endif %}>{{ y }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <select name="month" class="form-select rounded-pill shadow-sm bg-dark text-white border-0">
+      <option value="">-- Chọn tháng --</option>
+      <option value="1">January</option>
+      <option value="2">February</option>
+      <option value="3">March</option>
+      <option value="4">April</option>
+      <option value="5">May</option>
+      <option value="6">June</option>
+      <option value="7">July</option>
+      <option value="8">August</option>
+      <option value="9">September</option>
+      <option value="10">October</option>
+      <option value="11">November</option>
+      <option value="12">December</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <button class="btn btn-gradient rounded-pill w-100 shadow-lg fw-bold" type="submit">🚀 Lọc</button>
+  </div>
+</form>
+
+<div id="choropleth" style="height:650px; border-radius:20px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.4); background:#2a2a40;"></div>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script>
+  var countryCounts = {{ country_counts|tojson }};
+  var countries = Object.keys(countryCounts);
+  var values = Object.values(countryCounts);
+
+  if (countries.length === 0) {
+    document.getElementById('choropleth').innerHTML =
+      "<p class='text-muted p-4'>❌ Không có dữ liệu cho tháng/năm này.</p>";
+  } else {
+    var data = [{
+      type: 'choropleth',
+      locationmode: 'ISO-3',
+      locations: countries,
+      z: values,
+      text: countries.map((c,i) => c + ": " + values[i] + " bookings"),
+      colorscale: 'Blues',
+      marker: {line: {color: 'white', width: 0.8}},
+      colorbar: {title: 'Bookings'}
+    }];
+
+    var layout = {
+      title: '🌍 Phân bố khách du lịch theo quốc gia',
+      geo: {projection: {type: 'natural earth'}, bgcolor:'rgba(0,0,0,0)'},
+      paper_bgcolor:'rgba(0,0,0,0)',
+      font:{color:'#fff'}
+    };
+
+    Plotly.newPlot('choropleth', data, layout, {responsive: true});
+  }
+</script>
+
+<style>
+body {
+  background: #1e1e2f;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+.text-gradient {
+  background: linear-gradient(90deg, #ff6f61, #ffcc00, #00c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+.btn-gradient {
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  color: white;
+  font-weight: bold;
+  transition: transform 0.2s ease-in-out;
+}
+.btn-gradient:hover {
+  transform: scale(1.05);
+  opacity: 0.95;
+}
+.form-select {
+  padding: 0.75rem 1rem;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container text-center mt-5">
+  <h1 class="mb-4 text-gradient">🌍 Tourism Project</h1>
+  <p class="lead text-light">Ứng dụng phân tích hành vi khách hàng trong ngành du lịch bằng luật kết hợp Apriori.</p>
+
+  <div class="row mt-5">
+    <div class="col-md-3">
+      <div class="card shadow card-stat bg-gradient-primary text-white">
+        <div class="card-body">
+          <h5 class="card-title">📊 Dashboard</h5>
+          <p class="card-text">Xem thống kê tổng quan và biểu đồ trực quan.</p>
+          <a href="/dashboard" class="btn btn-light fw-bold rounded-pill px-4">Go</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow card-stat bg-gradient-success text-white">
+        <div class="card-body">
+          <h5 class="card-title">📜 Rules</h5>
+          <p class="card-text">Danh sách luật kết hợp từ Apriori.</p>
+          <a href="/rules" class="btn btn-light fw-bold rounded-pill px-4">Go</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow card-stat bg-gradient-info text-white">
+        <div class="card-body">
+          <h5 class="card-title">💡 Recommendation</h5>
+          <p class="card-text">Gợi ý combo dịch vụ du lịch.</p>
+          <a href="/recommendation" class="btn btn-light fw-bold rounded-pill px-4">Go</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow card-stat bg-gradient-danger text-white">
+        <div class="card-body">
+          <h5 class="card-title">🗺️ Map</h5>
+          <p class="card-text">Phân bố khách du lịch theo quốc gia.</p>
+          <a href="/map" class="btn btn-light fw-bold rounded-pill px-4">Go</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+body {
+  background: #1e1e2f;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+.text-gradient {
+  background: linear-gradient(90deg, #ff6f61, #ffcc00, #00c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+.card-stat {
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  transition: transform 0.2s ease-in-out;
+}
+.card-stat:hover {
+  transform: translateY(-8px);
+}
+.card-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.card-text {
+  font-size: 0.95rem;
+}
+.btn {
+  transition: all 0.2s ease-in-out;
+}
+.btn:hover {
+  transform: scale(1.05);
+}
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+}
+.bg-gradient-success {
+  background: linear-gradient(135deg, #28a745, #20c997);
+}
+.bg-gradient-info {
+  background: linear-gradient(135deg, #17a2b8, #00c6ff);
+}
+.bg-gradient-danger {
+  background: linear-gradient(135deg, #dc3545, #ff6f61);
+}
+</style>
+{% endblock %}
